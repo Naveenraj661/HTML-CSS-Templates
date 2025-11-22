@@ -1,0 +1,123 @@
+/* ---------- CSS Variables & Reset ---------- */
+    :root{
+      --bg:#0f1724;        /* page background */
+      --card:#0b2030;      /* panel background */
+      --accent: linear-gradient(135deg,#2dd4bf 0%, #60a5fa 100%);
+      --muted: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.03);
+      --gap: 18px;
+      --radius: 12px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--bg);
+      -webkit-font-smoothing:antialiased;
+      color: #fff;
+      padding:40px;
+    }
+
+    /* ---------- Page wrapper ---------- */
+    .site{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-rows: auto 1fr auto;
+      gap:var(--gap);
+      min-height:calc(100vh - 80px);
+    }
+
+    /* ---------- Top header / nav ---------- */
+    header.header{
+      display:flex;
+      align-items:center;
+      gap:var(--gap);
+      padding:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+    }
+
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:var(--accent);
+      flex:0 0 56px;
+    }
+
+    nav.main-nav{
+      display:flex;gap:12px;align-items:center;flex:1;
+    }
+    nav.main-nav .nav-item{
+      width:84px;height:18px;border-radius:8px;background:var(--muted);
+    }
+
+    .header-actions{
+      display:flex;gap:12px;align-items:center;
+    }
+    .action-btn{width:48px;height:36px;border-radius:10px;background:var(--glass)}
+
+    /* ---------- Hero / Banner ---------- */
+    .hero{
+      height:280px;border-radius:var(--radius);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;align-items:center;justify-content:space-between;padding:28px;
+      gap:var(--gap);
+      overflow:hidden;
+    }
+    .hero .left-box{width:55%;height:100%;border-radius:10px;background:var(--card)}
+    .hero .right-box{width:40%;height:100%;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+
+    /* ---------- Main grid: sidebar + content ---------- */
+    .main{
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    .sidebar{
+      border-radius:var(--radius);
+      padding:18px;min-height:320px;background:var(--card);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .sidebar .side-item{height:46px;border-radius:8px;background:var(--muted)}
+
+    .content-area{
+      border-radius:var(--radius);padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      min-height:320px;display:flex;flex-direction:column;gap:18px;
+    }
+
+    .cards{
+      display:grid;grid-template-columns: repeat(3,1fr);gap:12px;
+    }
+    .card{height:120px;border-radius:10px;background:var(--muted)}
+
+    /* ---------- Secondary panels row ---------- */
+    .panels{
+      display:grid;grid-template-columns: 1fr 1fr 1fr;gap:var(--gap);
+    }
+    .panel{height:140px;border-radius:12px;background:var(--card)}
+
+    /* ---------- Footer ---------- */
+    footer.footer{
+      height:64px;border-radius:var(--radius);padding:12px;background:transparent;display:flex;align-items:center;justify-content:center;
+    }
+    .footer-bar{width:80%;height:16px;border-radius:8px;background:var(--muted)}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:900px){
+      body{padding:20px}
+      .main{grid-template-columns: 1fr}
+      .hero{flex-direction:column;height:240px}
+      .hero .left-box,.hero .right-box{width:100%}
+      .cards{grid-template-columns: repeat(2,1fr)}
+      .panels{grid-template-columns: 1fr}
+    }
+
+    @media (max-width:480px){
+      .cards{grid-template-columns: 1fr}
+      .logo{width:48px;height:48px}
+      .header{padding:12px}
+    }
